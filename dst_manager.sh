@@ -741,7 +741,7 @@ action_install() {
     mkdir -p "${CLUSTER_DIR}/Master" "${CLUSTER_DIR}/Caves" "${DST_MODS_DIR}"
     if [[ ! -f "${CLUSTER_DIR}/cluster.ini" ]]; then
         local ckey
-        ckey="dst_$(tr -dc 'a-zA-Z0-9' </dev/urandom | head -c 16)"
+        ckey="dst_$(od -An -N8 -tx1 /dev/urandom | tr -d " \n")"
         cat > "${CLUSTER_DIR}/cluster.ini" <<EOF
 [GAMEPLAY]
 game_mode = survival
