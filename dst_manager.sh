@@ -740,7 +740,16 @@ action_install() {
     # 仅在配置文件缺失时生成默认模板，绝不覆盖已有存档或配置
     mkdir -p "${CLUSTER_DIR}/Master" "${CLUSTER_DIR}/Caves" "${DST_MODS_DIR}"
     if [[ ! -f "${CLUSTER_DIR}/cluster.ini" ]]; then
-        local ckey
+        local ckey cname cdesc cpass
+        echo
+        info "接下来配置房间基本信息（直接回车则使用默认值）："
+        read -rp "请输入房间名称 [默认: My DST Server]: " cname
+        cname="${cname:-My DST Server}"
+        read -rp "请输入房间描述 [默认: DST Dedicated Server]: " cdesc
+        cdesc="${cdesc:-DST Dedicated Server}"
+        read -rsp "请输入房间密码（输入不回显，留空则无密码）: " cpass
+        echo
+
         ckey="dst_$(od -An -N8 -tx1 /dev/urandom | tr -d " \n")"
         cat > "${CLUSTER_DIR}/cluster.ini" <<EOF
 [GAMEPLAY]
@@ -750,10 +759,10 @@ pvp = false
 pause_when_empty = true
 
 [NETWORK]
-cluster_description = DST Dedicated Server
-cluster_name = My DST Server
+cluster_description = ${cdesc}
+cluster_name = ${cname}
 cluster_intention = cooperative
-cluster_password =
+cluster_password = ${cpass}
 
 [MISC]
 console_enabled = true
@@ -765,7 +774,7 @@ master_ip = 127.0.0.1
 master_port = 10889
 cluster_key = ${ckey}
 EOF
-        info "已生成默认 cluster.ini。"
+        ok "已生成 cluster.ini（房间名: ${cname}，密码: $([[ -n "${cpass}" ]] && echo "已设置" || echo "无")）。"
     fi
 
     if [[ ! -f "${CLUSTER_DIR}/Master/server.ini" ]]; then
