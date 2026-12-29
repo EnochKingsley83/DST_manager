@@ -10,7 +10,7 @@
 ## 一键安装并启动菜单
 
 ```bash
-curl -fsSL "[https://raw.githubusercontent.com/EnochKingsley83/DST_manager/refs/heads/main/dst_manager.sh](https://raw.githubusercontent.com/EnochKingsley83/DST_manager/refs/heads/main/dst_manager.sh)" -o /root/dst_manager.sh && chmod +x /root/dst_manager.sh && bash /root/dst_manager.sh
+curl -fsSL "https://raw.githubusercontent.com/EnochKingsley83/DST_manager/refs/heads/main/dst_manager.sh" -o /root/dst_manager.sh && chmod +x /root/dst_manager.sh && bash /root/dst_manager.sh
 ```
 
 如果系统是精简镜像、尚未安装 `curl`，可先安装 `curl`：
